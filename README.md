@@ -14,7 +14,7 @@ App pessoal (PWA) para registrar livros e filmes, feito para usar no **celular A
 | Etapa | O que entra | Situação |
 |---|---|---|
 | A | Estrutura do projeto + publicação no GitHub Pages | ✅ |
-| B | Banco local (Dexie) + adicionar título com busca de capa | ⏳ |
+| B | Banco local (Dexie) + adicionar título com busca de capa | ✅ |
 | C | Tela inicial estilo Netflix | ⏳ |
 | D | Página de detalhes e edição | ⏳ |
 | E | Menu lateral, favoritos, busca e listas | ⏳ |
@@ -67,6 +67,9 @@ Se o repositório se chamar `diario`, o endereço é **https://darkrod97.github.
    - Secret: cole a chave → **Add secret**.
 
 > ⚠️ Essa chave fica visível dentro do app no navegador. Para a TMDB isso é aceitável (é só leitura e gratuita).
+>
+> Sem a chave (ou se a TMDB não encontrar o filme), o app busca na **Wikipédia** automaticamente.
+> E sempre dá para escolher uma foto da galeria como capa.
 
 ### 3. Chave do Google Books (opcional) — etapa B
 

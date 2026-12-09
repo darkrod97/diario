@@ -38,6 +38,19 @@ export default defineConfig({
         // Guarda todos os arquivos do app para funcionar offline
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
+        // Capas que não puderam ser baixadas para o banco ficam guardadas neste cache,
+        // para aparecerem também sem internet.
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'capas-remotas',
+              expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],
