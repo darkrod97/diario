@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b0b0d"/>
+  <!-- marcador de livro vermelho com um "play" (livros + filmes) -->
+  <path d="M156 92h200a20 20 0 0 1 20 20v308l-120-72-120 72V112a20 20 0 0 1 20-20z" fill="#e50914"/>
+  <path d="M226 170l92 54-92 54z" fill="#fff"/>
+</svg>
