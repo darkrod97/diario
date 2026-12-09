@@ -27,3 +27,10 @@ html, body, #root {
 /* Espaço para a área segura do Android/iPhone (barra de gestos) */
 .pb-seguro { padding-bottom: env(safe-area-inset-bottom); }
 .pt-seguro { padding-top: env(safe-area-inset-top); }
+
+/* Animação de "tremida" quando o PIN está errado */
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}

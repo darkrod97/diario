@@ -9,6 +9,7 @@ import { baixarCapa } from '../servicos/imagens'
 import FormularioTitulo from '../componentes/FormularioTitulo'
 import Capa from '../componentes/Capa'
 import { Opcoes, estiloCampo } from '../componentes/Campos'
+import Topo from '../componentes/Topo'
 
 const RASCUNHO = 'novo'
 
@@ -76,8 +77,8 @@ export default function Adicionar() {
   const manual = () => setFormulario({ dados: { ...tituloVazio(tipo), titulo: termo.trim() }, capa: undefined })
 
   const salvar = async (dados, capa) => {
-    await salvarTitulo(dados, capa)
-    navegar('/', { replace: true })
+    const id = await salvarTitulo(dados, capa)
+    navegar(`/titulo/${id}`, { replace: true })
   }
 
   // ---------- Ficha (formulário) ----------
@@ -160,16 +161,6 @@ export default function Adicionar() {
         )}
       </div>
     </div>
-  )
-}
-
-export function Topo({ titulo, aoVoltar, direita }) {
-  return (
-    <header className="pt-seguro sticky top-0 z-30 flex h-14 items-center gap-1 bg-fundo/95 px-2 backdrop-blur">
-      <button onClick={aoVoltar} aria-label="Voltar" className="grid size-11 place-items-center rounded-full text-2xl active:bg-white/10">‹</button>
-      <h1 className="flex-1 truncate text-lg font-bold">{titulo}</h1>
-      {direita}
-    </header>
   )
 }
 

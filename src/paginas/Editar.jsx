@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { db } from '../db/banco'
 import { salvarTitulo, excluirTitulo } from '../db/titulos'
 import FormularioTitulo from '../componentes/FormularioTitulo'
-import { Topo } from './Adicionar'
+import Topo from '../componentes/Topo'
 
 // Edição de um título já salvo (com opção de excluir)
 export default function Editar() {

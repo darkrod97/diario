@@ -3,6 +3,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
+
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 // No GitHub Pages o site fica em https://usuario.github.io/NOME-DO-REPO/
 // O workflow do GitHub Actions define BASE_PATH automaticamente com o nome do repositório.
@@ -11,6 +14,8 @@ const base = process.env.BASE_PATH || '/'
 
 export default defineConfig({
   base,
+  // Versão do app (mostrada em Configurações)
+  define: { __VERSAO__: JSON.stringify(version) },
   plugins: [
     react(),
     tailwindcss(),

@@ -1,4 +1,6 @@
-// Topo do app: botão do menu (☰), logo e abas Livros / Filmes
+import { IconeBackup } from './StatusBackup'
+
+// Topo do app: botão do menu (☰), logo, ícone de backup pendente e abas Livros / Filmes
 export default function Cabecalho({ aba, setAba, aoAbrirMenu }) {
   return (
     <header className="pt-seguro sticky top-0 z-30 bg-gradient-to-b from-fundo via-fundo/95 to-fundo/0">
@@ -9,6 +11,7 @@ export default function Cabecalho({ aba, setAba, aoAbrirMenu }) {
         <h1 className="text-xl font-black tracking-tight">
           <span className="text-destaque">MEU</span>DIÁRIO
         </h1>
+        <div className="ml-auto"><IconeBackup /></div>
       </div>
       {setAba && (
         <nav className="flex gap-2 px-4 pb-2">
