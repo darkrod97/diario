@@ -38,3 +38,27 @@ export async function baixarCapa(url) {
     return null
   }
 }
+
+// Confere se uma imagem abre no navegador (mesmo quando o site não deixa baixar).
+// Imagens minúsculas (ex.: 1x1 "sem capa") contam como falha.
+export function imagemCarrega(url, limiteMs = 10000) {
+  return new Promise((ok) => {
+    const img = new Image()
+    const t = setTimeout(() => ok(false), limiteMs)
+    img.onload = () => { clearTimeout(t); ok(img.naturalWidth >= 50) }
+    img.onerror = () => { clearTimeout(t); ok(false) }
+    img.src = url
+  })
+}
+
+// Escolhe a capa a partir de uma lista de candidatas, na ordem:
+// - se der para baixar, guarda a imagem no aparelho ({ blob })
+// - se só der para exibir, guarda o endereço e as reservas seguintes ({ url, reservas })
+export async function obterCapa(candidatas = []) {
+  for (let i = 0; i < candidatas.length; i++) {
+    const blob = await baixarCapa(candidatas[i])
+    if (blob) return { blob }
+    if (await imagemCarrega(candidatas[i])) return { url: candidatas[i], reservas: candidatas.slice(i + 1) }
+  }
+  return {}
+}

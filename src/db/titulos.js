@@ -54,6 +54,7 @@ export function tituloVazio(tipo = 'livro') {
     comQuem: '',
     // capa remota (usada só se não foi possível baixar a imagem)
     capaUrl: '',
+    capaReservas: [], // endereços alternativos, caso o principal falhe
     origem: '', // de onde vieram os dados (tmdb, google, openlibrary, wikipedia)
   }
 }

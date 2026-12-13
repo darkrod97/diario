@@ -5,7 +5,7 @@ import { tituloVazio, salvarTitulo } from '../db/titulos'
 import { buscarLivros, sinopseOpenLibrary } from '../servicos/livros'
 import { buscarFilmes, detalhesFilme, tmdbConfigurada } from '../servicos/tmdb'
 import { buscarNaWikipedia } from '../servicos/wikipedia'
-import { baixarCapa } from '../servicos/imagens'
+import { obterCapa } from '../servicos/imagens'
 import FormularioTitulo from '../componentes/FormularioTitulo'
 import Capa from '../componentes/Capa'
 import { Opcoes, estiloCampo } from '../componentes/Campos'
@@ -68,8 +68,10 @@ export default function Adicionar() {
     const { idExterno, tituloOriginal, ...basico } = item
     const dados = { ...tituloVazio(tipo), ...basico, ...extra }
     // Baixa a capa para guardar no aparelho; se não der, mantém a URL (o app guarda em cache)
-    const capa = await baixarCapa(dados.capaUrl)
-    if (capa) dados.capaUrl = ''
+    const escolhida = await obterCapa([dados.capaUrl, ...(dados.capaReservas || [])].filter(Boolean))
+    const capa = escolhida.blob
+    dados.capaUrl = escolhida.url || ''
+    dados.capaReservas = escolhida.reservas || []
     setFormulario({ dados, capa: capa || undefined })
     setEstado('')
   }

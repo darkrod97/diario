@@ -15,9 +15,14 @@ async function buscarGoogle(termo) {
   if (!r.ok) throw new Error(`Google Books respondeu ${r.status}`)
   const dados = await r.json()
   return (dados.items || []).map(({ id, volumeInfo: v = {} }) => {
-    let capa = v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || ''
-    // Usa https e pede uma versão maior da imagem
-    if (capa) capa = capa.replace('http://', 'https://').replace('&edge=curl', '') + '&fife=w600'
+    // Capas candidatas, em ordem de preferência (se uma falhar, o app tenta a próxima):
+    // 1) capa do Google em tamanho maior  2) capa do Google normal  3) capa da Open Library pelo ISBN
+    const capas = []
+    const miniatura = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '')
+      .replace('http://', 'https://').replace('&edge=curl', '')
+    if (miniatura) capas.push(miniatura + '&fife=w600', miniatura)
+    const isbn = (v.industryIdentifiers || []).find((i) => i.type === 'ISBN_13') || (v.industryIdentifiers || []).find((i) => i.type === 'ISBN_10')
+    if (isbn) capas.push(`https://covers.openlibrary.org/b/isbn/${isbn.identifier}-L.jpg?default=false`)
     return {
       idExterno: id,
       origem: 'google',
@@ -27,7 +32,8 @@ async function buscarGoogle(termo) {
       paginas: v.pageCount || '',
       generos: v.categories || [],
       sinopse: limparHtml(v.description),
-      capaUrl: capa,
+      capaUrl: capas[0] || '',
+      capaReservas: capas.slice(1),
     }
   })
 }

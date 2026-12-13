@@ -82,11 +82,11 @@ export default function FormularioTitulo({ dadosIniciais, capaInicial, capaNova,
       <div className="space-y-4 px-4 pb-5">
         <div className="flex gap-4">
           <div className="w-28 shrink-0">
-            <Capa titulo={{ ...dados, capaUrl: capa === null ? '' : dados.capaUrl }} blob={capaVisivel ?? null} />
+            <Capa titulo={{ ...dados, capaUrl: capa === null ? '' : dados.capaUrl, capaReservas: capa === null ? [] : dados.capaReservas }} blob={capaVisivel ?? null} />
             <button type="button" onClick={() => inputGaleria.current.click()}
               className="mt-2 min-h-11 w-full rounded-lg border border-borda text-xs">🖼️ Da galeria</button>
             {(capaVisivel || dados.capaUrl) && capa !== null && (
-              <button type="button" onClick={() => { setCapa(null); muda('capaUrl')('') }}
+              <button type="button" onClick={() => { setCapa(null); setDados((d) => ({ ...d, capaUrl: '', capaReservas: [] })) }}
                 className="min-h-11 w-full text-xs text-texto-suave">Remover capa</button>
             )}
             <input ref={inputGaleria} type="file" accept="image/*" hidden onChange={escolherDaGaleria} />

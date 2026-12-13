@@ -15,6 +15,8 @@ export default function Fileira({ titulo, itens, verTudo }) {
           <li key={t.id} className="w-[34%] max-w-40 shrink-0 snap-start">
             <Link to={`/titulo/${t.id}`} className="block active:scale-95 transition-transform">
               <Capa titulo={t} />
+              {/* nome do título em uma linha; se não couber, termina com "…" */}
+              <p className="mt-1 truncate text-xs font-semibold text-zinc-200">{t.titulo}</p>
               {t.status === 'andamento' && t.tipo === 'livro' && t.paginas > 0 && (
                 <div className="mt-1 h-1 overflow-hidden rounded-full bg-cartao">
                   <div className="h-full bg-destaque"
